@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: secret-santa-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ASSIGN_KEY
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
