@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Gift, LogOut } from "lucide-react";
 import { useSWRConfig } from "swr";
+import { GiftSticker } from "@/components/stickers";
 import { Button } from "@/components/ui/button";
 import { useMe } from "@/hooks/use-me";
 import { api } from "@/lib/api";
@@ -29,29 +29,35 @@ export function NavBar() {
   }
 
   return (
-    <header className="relative z-10 border-b bg-background/60 backdrop-blur">
-      <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-display text-lg">
-          <Gift className="size-5 text-accent" /> Secret Santa
+    <header className="relative z-20">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4">
+        <Link
+          href="/"
+          aria-label="Home"
+          className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-black bg-white"
+        >
+          <GiftSticker className="size-8" />
         </Link>
-        <nav className="flex flex-1 items-center justify-center gap-1 overflow-x-auto">
+
+        <nav className="flex flex-1 items-center justify-center gap-1.5 overflow-x-auto py-1">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               className={cn(
-                "rounded-full px-3 py-1 text-sm whitespace-nowrap transition-colors",
-                path === l.href ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground",
+                "rounded-full border-2 border-black px-4 py-2 text-xs font-bold tracking-[0.03em] whitespace-nowrap",
+                path === l.href ? "bg-gold" : "bg-white hover:bg-mist",
               )}
             >
               {l.label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          {me && <span className="hidden text-sm text-muted-foreground sm:inline">{me.name}</span>}
-          <Button variant="ghost" size="icon" onClick={logout} aria-label="Log out">
-            <LogOut className="size-4" />
+
+        <div className="flex shrink-0 items-center gap-3">
+          {me && <span className="hidden text-sm font-bold sm:inline">{me.name}</span>}
+          <Button size="sm" onClick={logout}>
+            Log out
           </Button>
         </div>
       </div>
