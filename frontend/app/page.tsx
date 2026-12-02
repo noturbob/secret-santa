@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Gift } from "lucide-react";
 import useSWR from "swr";
+import { PageShell } from "@/components/page-shell";
+import { GiftSticker } from "@/components/stickers";
 import { useMe } from "@/hooks/use-me";
 import type { Status } from "@/lib/types";
 
@@ -18,8 +19,10 @@ export default function Home() {
   }, [me, status, router]);
 
   return (
-    <main className="relative z-10 grid min-h-dvh place-items-center">
-      <Gift className="size-10 animate-pulse text-accent" />
-    </main>
+    <PageShell nav={false}>
+      <div className="grid min-h-[60dvh] place-items-center">
+        <GiftSticker className="size-28 animate-pulse" />
+      </div>
+    </PageShell>
   );
 }

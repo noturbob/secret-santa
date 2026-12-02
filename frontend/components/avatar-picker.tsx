@@ -3,20 +3,19 @@
 import { PEOPLE } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const GRADS = [
-  ["#c8374a", "#7a1f2b"],
-  ["#3e8e6b", "#1f4a39"],
-  ["#e8b75b", "#9a6b1c"],
-  ["#8a5cc2", "#4a2f73"],
-  ["#d9712f", "#8a3f12"],
-  ["#4a8fc2", "#245077"],
+const FILLS = [
+  "bg-cranberry text-white",
+  "bg-mint text-black",
+  "bg-gold text-black",
+  "bg-electric text-black",
+  "bg-lavender text-black",
+  "bg-violet text-white",
 ];
 
 export function AvatarPicker({ value, onChange }: { value: string; onChange: (name: string) => void }) {
   return (
-    <div className="grid grid-cols-3 gap-4 sm:grid-cols-6">
+    <div className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-6">
       {PEOPLE.map((name, i) => {
-        const [from, to] = GRADS[i % GRADS.length];
         const selected = value === name;
         return (
           <button
@@ -24,19 +23,25 @@ export function AvatarPicker({ value, onChange }: { value: string; onChange: (na
             key={name}
             onClick={() => onChange(name)}
             aria-pressed={selected}
-            className="group flex flex-col items-center gap-2 outline-none"
+            className="flex flex-col items-center gap-2"
           >
             <span
               className={cn(
-                "grid size-16 place-items-center rounded-full font-display text-2xl ring-2 ring-transparent transition",
-                "group-focus-visible:ring-ring",
-                selected ? "glow-gold scale-110 ring-accent" : "opacity-75 group-hover:opacity-100",
+                "font-display grid size-16 place-items-center rounded-full border-2 border-black text-2xl transition-transform",
+                FILLS[i % FILLS.length],
+                selected ? "scale-110 outline-4 outline-offset-2 outline-black" : "hover:-translate-y-0.5",
               )}
-              style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
             >
               {name[0]}
             </span>
-            <span className={cn("text-sm", selected ? "text-accent" : "text-muted-foreground")}>{name}</span>
+            <span
+              className={cn(
+                "rounded-full border-2 px-3 py-0.5 text-xs font-bold",
+                selected ? "border-black bg-black text-white" : "border-transparent",
+              )}
+            >
+              {name}
+            </span>
           </button>
         );
       })}

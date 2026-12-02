@@ -1,16 +1,25 @@
 import Link from "next/link";
+import { PageShell } from "@/components/page-shell";
+import { SnowflakeSticker } from "@/components/stickers";
 import { buttonVariants } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <main className="relative z-10 grid min-h-dvh place-items-center px-4 text-center">
-      <div className="space-y-4">
-        <p className="font-hand text-3xl text-accent">Oh no, lost in the snow…</p>
-        <h1 className="text-4xl">Page not found</h1>
-        <Link href="/" className={buttonVariants()}>
+    <PageShell nav={false}>
+      <div className="mx-auto flex max-w-3xl flex-col items-center gap-8 px-4 py-20 text-center">
+        <SnowflakeSticker className="size-28 rotate-12" />
+        <h1 className="display display-lg">
+          Lost
+          <br />
+          in the
+          <br />
+          snow
+        </h1>
+        <p className="text-xl font-bold">That page doesn’t exist.</p>
+        <Link href="/" className={buttonVariants({ size: "lg" })}>
           Back home
         </Link>
       </div>
-    </main>
+    </PageShell>
   );
 }
