@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { Camera } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMe } from "@/hooks/use-me";
 import { api, photoUrl } from "@/lib/api";
 import { squareWebp } from "@/lib/image";
@@ -27,7 +27,7 @@ export function PhotoUpload() {
       await mutate();
       toast.success("Photo saved");
     } catch {
-      toast.error("Couldn't upload that photo. Try another one.");
+      toast.error("Couldn’t upload that photo. Try another one.");
     } finally {
       setBusy(false);
     }
@@ -36,21 +36,17 @@ export function PhotoUpload() {
   const src = preview ?? (me?.has_photo ? photoUrl(me.id, me.photo_v) : null);
 
   return (
-    <Card className="glow-gold">
-      <CardHeader className="items-center text-center">
-        <p className="font-hand text-xl text-accent">Let’s start with your face</p>
-        <CardTitle className="text-2xl">Add a photo</CardTitle>
+    <Card className="items-center gap-6 text-center">
+      <CardHeader className="items-center">
+        <CardTitle className="text-3xl">Add your photo</CardTitle>
+        <CardDescription>Your Secret Santa sees it after the draw.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col items-center gap-5">
-        <div className="grid size-44 place-items-center overflow-hidden rounded-full border-2 border-dashed border-accent/60 bg-muted">
-          {src ? (
-            <img src={src} alt="Your photo" className="size-full object-cover" />
-          ) : (
-            <Camera className="size-10 text-muted-foreground" />
-          )}
+        <div className="grid size-44 place-items-center overflow-hidden rounded-full border-2 border-black bg-mist">
+          {src ? <img src={src} alt="Your photo" className="size-full object-cover" /> : <Camera className="size-10" />}
         </div>
         <input ref={inputRef} type="file" accept="image/*" hidden onChange={onFile} />
-        <Button type="button" variant="secondary" disabled={busy} onClick={() => inputRef.current?.click()}>
+        <Button type="button" variant="outline" disabled={busy} onClick={() => inputRef.current?.click()}>
           {busy ? "Uploading…" : src ? "Change photo" : "Choose a photo"}
         </Button>
       </CardContent>

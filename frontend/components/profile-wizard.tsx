@@ -36,7 +36,7 @@ export function ProfileWizard() {
   }, [profile, loaded]);
 
   if (!questions || !me || !loaded) {
-    return <div className="h-64 animate-pulse rounded-2xl bg-card" />;
+    return <div className="h-64 animate-pulse rounded-[30px] border-2 border-black bg-white" />;
   }
 
   const total = questions.length + 2; // photo + questions + address
@@ -70,28 +70,28 @@ export function ProfileWizard() {
         setStep(firstMissing + 1);
         return toast.error("A question still needs an answer");
       }
-      if (!address.trim()) return toast.error("We need your address so your Santa can ship to you");
+      if (!address.trim()) return toast.error("Add your address so your Santa can ship your gift");
       await mutateMe();
-      toast.success("Your profile is ready 🎄");
+      toast.success("Your profile is ready");
       router.push("/waiting");
     } catch {
-      toast.error("Couldn't save. Please try again.");
+      toast.error("Couldn’t save. Please try again.");
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6">
       <ProgressLights total={total} current={step} />
 
       <AnimatePresence mode="wait">
         <motion.div
           key={step}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.25 }}
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -24 }}
+          transition={{ duration: 0.2 }}
         >
           {step === 0 && <PhotoUpload />}
           {currentQuestion && (
@@ -104,22 +104,20 @@ export function ProfileWizard() {
             />
           )}
           {last && (
-            <Card className="glow-gold">
+            <Card className="gap-6 bg-lavender">
               <CardHeader>
-                <p className="font-hand text-xl text-accent">Last one, promise</p>
-                <CardTitle className="text-2xl">Where should your gift be sent?</CardTitle>
+                <CardTitle className="text-3xl">Where should your gift be sent?</CardTitle>
               </CardHeader>
               <CardContent>
                 <Textarea
+                  aria-label="Shipping address"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   rows={4}
                   maxLength={500}
                   placeholder="Full address with pincode and a phone number"
                 />
-                <p className="mt-2 text-xs text-muted-foreground">
-                  Only the person who draws you will see this, after the draw.
-                </p>
+                <p className="mt-2 text-sm font-medium">Only the person who draws you sees this, after the draw.</p>
               </CardContent>
             </Card>
           )}
@@ -127,7 +125,7 @@ export function ProfileWizard() {
       </AnimatePresence>
 
       <div className="flex justify-between">
-        <Button variant="ghost" disabled={step === 0 || saving} onClick={() => setStep((s) => s - 1)}>
+        <Button variant="outline" disabled={step === 0 || saving} onClick={() => setStep((s) => s - 1)}>
           Back
         </Button>
         <Button onClick={next} disabled={saving}>
