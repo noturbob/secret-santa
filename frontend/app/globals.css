@@ -4,26 +4,39 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 1rem;
-  --background: #0f1a17;
-  --foreground: #f6efe3;
-  --card: #16251f;
-  --card-foreground: #f6efe3;
-  --popover: #16251f;
-  --popover-foreground: #f6efe3;
-  --primary: #c8374a;
-  --primary-foreground: #fff7ef;
-  --secondary: #1e332b;
-  --secondary-foreground: #f6efe3;
-  --muted: #1a2b25;
-  --muted-foreground: #b9b3a5;
-  --accent: #e8b75b;
-  --accent-foreground: #2a1d05;
-  --destructive: #e5484d;
-  --border: #2b4238;
-  --input: #2b4238;
-  --ring: #e8b75b;
-  --pine: #3e8e6b;
+  /* sticker palette */
+  --carbon: #000000;
+  --sky-wash: #dceeff;
+  --concrete: #cccccc;
+  --mist: #e9e9e9;
+  --electric: #4da2ff;
+  --mint: #55db9c;
+  --lavender: #e9ccff;
+  --cranberry: #ee3347;
+  --gold: #ffd731;
+  --violet: #5c4ade;
+
+  --radius: 1.25rem;
+
+  /* shadcn tokens */
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #e9ccff;
+  --secondary-foreground: #000000;
+  --muted: #e9e9e9;
+  --muted-foreground: #4d4d4d;
+  --accent: #ffd731;
+  --accent-foreground: #000000;
+  --destructive: #ee3347;
+  --border: #000000;
+  --input: #000000;
+  --ring: #5c4ade;
 }
 
 @theme inline {
@@ -45,46 +58,100 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-pine: var(--pine);
+
+  --color-sky-wash: var(--sky-wash);
+  --color-concrete: var(--concrete);
+  --color-mist: var(--mist);
+  --color-electric: var(--electric);
+  --color-mint: var(--mint);
+  --color-lavender: var(--lavender);
+  --color-cranberry: var(--cranberry);
+  --color-gold: var(--gold);
+  --color-violet: var(--violet);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-fraunces);
-  --font-hand: var(--font-caveat);
+
+  --font-display: var(--font-bowlby), "Arial Black", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  *,
+  ::before,
+  ::after {
+    border-color: var(--carbon);
   }
   body {
-    @apply bg-background text-foreground antialiased;
-    background-image:
-      radial-gradient(ellipse at top, #1d3a2f 0%, transparent 60%),
-      radial-gradient(ellipse at bottom right, #3a1520 0%, transparent 55%);
-    background-attachment: fixed;
+    margin: 0;
+    background: var(--sky-wash);
+    color: var(--carbon);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
   }
-  /* paper grain */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 50;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  h1,
+  h2,
+  h3 {
+    margin: 0;
   }
-  h1, h2, h3 {
-    font-family: var(--font-display);
+  ::selection {
+    background: var(--gold);
+    color: var(--carbon);
+  }
+  :focus-visible {
+    outline: 3px solid var(--violet);
+    outline-offset: 3px;
   }
 }
 
-@layer utilities {
-  .glow-gold {
-    box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent),
-      0 10px 40px -10px color-mix(in oklab, var(--accent) 35%, transparent);
+@layer components {
+  /* crushed display type: the type itself is the hero */
+  .display {
+    font-family: var(--font-bowlby), "Arial Black", sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.8;
+    letter-spacing: 0;
   }
+  .display-xl {
+    font-size: clamp(72px, 17vw, 240px);
+  }
+  .display-lg {
+    font-size: clamp(56px, 12vw, 160px);
+  }
+  .display-md {
+    font-size: clamp(40px, 7vw, 88px);
+    line-height: 0.85;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* toasts as black-outlined pills */
+[data-sonner-toast] {
+  border: 2px solid #000 !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
 }
